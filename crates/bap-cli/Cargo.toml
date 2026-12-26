@@ -1,0 +1,16 @@
+[package]
+name = "bap-cli"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[[bin]]
+name = "bap"
+path = "src/main.rs"
+
+[dependencies]
+bap-core = { path = "../bap-core" }
+clap = { version = "4", features = ["derive"] }
+
+[dev-dependencies]
+tempfile.workspace = true

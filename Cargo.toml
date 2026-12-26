@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/bap-core", "crates/bap-cli"]
+resolver = "3"
+
+[workspace.package]
+version = "20261226.0.0"
+edition = "2024"
+
+[workspace.dependencies]
+tempfile = "3"

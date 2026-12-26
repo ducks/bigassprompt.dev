@@ -1,0 +1,13 @@
+[package]
+name = "bap-core"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = { version = "1", default-features = false, features = ["parse", "serde"] }
+tempfile.workspace = true
+
+[target.'cfg(not(unix))'.dependencies]
+same-file = "1"

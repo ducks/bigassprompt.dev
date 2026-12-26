@@ -1,0 +1,13 @@
+version = 1
+
+[project]
+name = "bean-ledger"
+description = "Inventory and roast tracking for small coffee roasters."
+
+[[skills]]
+id = "foundation"
+path = "skills/foundation"
+
+[[skills]]
+id = "roast-log"
+path = "skills/roast-log.md"
