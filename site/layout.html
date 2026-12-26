@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="Compose local skills into one reproducible Markdown prompt for your coding agent with BAP, a local Rust CLI.">
+  <link rel="canonical" href="https://bigassprompt.dev/{{route}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="Compose local Markdown skills into one reviewable document.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bigassprompt.dev/{{route}}">
+  <meta property="og:image" content="https://bigassprompt.dev/assets/share.png">
+  <meta property="og:image:alt" content="Big Ass Prompt and an orange-wrapped stack of fanfold paper">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{base}}assets/favicon.svg">
+  <script>
+    try {
+      const theme = localStorage.getItem('bap.theme');
+      if (['light','dark'].includes(theme)) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{base}}style.css">
+  <script defer src="{{base}}controls.js"></script>
+</head>
+<body>
+<button class="skip" type="button" hidden>Skip to content</button>
+<header>
+  <a class="brand" href="{{base}}" aria-label="BAP home">
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" fill="currentColor"><path d="M0 15 32 1l32 14-32 14zM0 28l9-4 23 10 23-10 9 4-32 14zM0 41l9-4 23 10 23-10 9 4-32 14z"/></svg>
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 151 56" fill="currentColor" fill-rule="evenodd"><path d="M1 3h25q19 0 19 13 0 9-9 11 11 2 11 12 0 14-19 14H1zm17 11v9h6q5 0 5-5 0-4-5-4zm0 19v9h7q5 0 5-5 0-4-5-4zM47 53 61 3h25l14 50H82l-2-8H66l-2 8zm22-20h8l-4-18zM102 3h26q21 0 21 18t-21 18h-8v14h-18zm18 12v12h5q7 0 7-6t-7-6z"/></svg>
+  </a>
+  <nav>
+    <a href="{{base}}docs/">Documentation</a>
+    <a href="{{base}}examples/">Examples</a>
+    <a href="https://github.com/ducks/bigassprompt.dev">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+  <button type="button" id="theme" hidden aria-label="Change theme">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <g id="sun"><circle cx="20" cy="20" r="10"/><path d="M20 0v6m0 28v6M0 20h6m28 0h6M6 6l4 4m20 20 4 4M6 34l4-4m20-20 4-4"/></g>
+      <path id="moon" d="M34 26A16 16 0 0 1 14 6a16 16 0 1 0 20 20Z"/>
+    </svg>
+  </button>
+</header>
+<main id="main" tabindex="-1">
+{{content}}
+</main>
+<footer>
+  <a href="https://getmoist.dev/">Manufactured by Moist. Handle with care.</a>
+  <button type="button" id="system" hidden>Use system theme</button>
+  {{footer_link}}
+</footer>
+<div role="status" id="feedback"></div>
+</body>
+</html>

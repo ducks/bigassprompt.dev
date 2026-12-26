@@ -1,0 +1,16 @@
+<h1 class="title">Get started<span>.</span></h1>
+  <section class="guide">
+    <h2>First build</h2>
+    <div>
+      <p>With stable Rust and Git installed, install BAP from source.</p>
+      <pre tabindex="0"><code id="install">cargo install --locked --git https://github.com/ducks/bigassprompt.dev bap-cli</code></pre>
+      <p>Start in an empty directory. Preview the prompt before writing it.</p>
+      <pre tabindex="0"><code id="walkthrough">bap init
+bap validate
+bap build --stdout
+bap build
+bap build --check</code></pre>
+      <p>Edit a sentence in skills/foundation/SKILL.md and repeat the check. In CI, exit 3 flags a missing or stale file without changing it. Rebuild to see a one-line diff.</p>
+      <a href="../examples/">Explore examples →</a>
+    </div>
+  </section>

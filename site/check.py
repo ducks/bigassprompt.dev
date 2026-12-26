@@ -39,15 +39,22 @@ class Page(HTMLParser):
 
 
 root = Path("target/site")
-for filename in ["404.html", "index.html"]:
+pages = {}
+for filename in root.rglob("*.html"):
     page = Page()
-    page.feed((root / filename).read_text())
+    page.feed(filename.read_text())
+    pages[filename.relative_to(root).as_posix()] = page
     for link in page.links:
-        if link.startswith("#"):
-            assert link[1:] in page.ids, link
-        elif not link.startswith("https://"):
-            assert (root / (link.lstrip("/") or "index.html")).is_file(), link
+        assert "#" not in link, (filename, link)
+        if not link.startswith("https://"):
+            base = root if link.startswith("/") else filename.parent
+            target = base / link.lstrip("/")
+            if target.is_dir():
+                target /= "index.html"
+            assert target.is_file(), (filename, link)
 
+page = pages["examples/index.html"]
+assert pages["index.html"].snippets["manifest"] == page.snippets["manifest"]
 for path in re.findall(r"url\(([^)]+)\)", (root / "style.css").read_text()):
     assert (root / path).is_file(), path
 assert (root / "assets/share.png").is_file()

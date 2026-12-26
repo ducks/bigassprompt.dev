@@ -2,7 +2,7 @@
 
 Run these commands at the repository root with Python 3 and Make.
 
-- `make site-build` recreates target/site from site/public and optional local fonts.
+- `make site-build` recreates target/site from site/layout.html, site/pages, site/public and optional local fonts.
 - `make site-serve` builds and serves http://127.0.0.1:8471/ until interrupted.
 - `make setup site-check` also requires stable Rust. It verifies local references
   and builds the sample in a temporary directory to compare the displayed

@@ -16,3 +16,4 @@ for face in Rotundo-Fat Cartridge-Black; do
   fi
 done
 cat site/public/style.css >> "$out/style.css"
+python3 site/render.py

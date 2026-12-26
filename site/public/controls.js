@@ -54,3 +54,7 @@ for (const pre of document.querySelectorAll('pre')) {
     }
   };
 }
+
+const skip = document.querySelector('.skip');
+skip.hidden = false;
+skip.onclick = () => document.querySelector('main').focus();

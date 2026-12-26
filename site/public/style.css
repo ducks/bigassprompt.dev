@@ -119,3 +119,7 @@ footer {justify-content:space-between;font-size:.85em;flex-wrap:wrap}
   h1 span,figcaption i {background:CanvasText;forced-color-adjust:none}
   button,.actions a {border:1px solid}
 }
+.title {font-size:clamp(22px,5.5vw,92px);margin:.65em 0}
+.more,#example>p {margin:1em 0}
+nav [aria-current] {text-decoration:underline}
+main:focus {outline:none}
