@@ -73,9 +73,9 @@ figcaption i:last-child {transform:rotate(180deg)}
 .terminal h2,strong {color:var(--orange)}
 h2 {font-size:1.12em;overflow-wrap:anywhere}
 pre,code {font:inherit}
-pre {overflow:auto;line-height:1.25;margin:.6em 0;clear:both}
-.demo pre {font-size:.94em;line-height:1.1;margin-bottom:0}
-.terminal pre {line-height:1.4;white-space:pre-wrap}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin:.6em 0;clear:both}
+.demo pre {font-size:.94em;line-height:1.35;margin-bottom:0}
+.terminal pre {line-height:1.4}
 .copy {float:right;margin-top:-2.4em;font-size:.82em;text-decoration:underline}
 details {margin:1em 0}
 summary {line-height:2.4}
