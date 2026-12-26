@@ -6,6 +6,7 @@ BAP := $(CARGO_TARGET_DIR)/debug/bap
 RELEASE := $(CARGO_TARGET_DIR)/release/bap
 
 help:
+	@echo "site-build | site-serve | site-check"
 	@echo 'setup (fetch) | fmt | lint | test | build | demo | bootstrap-check'
 	@echo 'check (all checks) | release-check (smoke test) | release (local archive)'
 setup:
@@ -35,3 +36,11 @@ release: release-check
 	tar -czf "dist/$$name" -C target/release bap; cd dist; \
 	if command -v sha256sum >/dev/null; then sha256sum "$$name" > "$$name.sha256"; \
 	else shasum -a 256 "$$name" > "$$name.sha256"; fi; cat "$$name.sha256"
+
+.PHONY: site-build site-serve site-check
+site-build:
+	sh site/build.sh
+site-serve: site-build
+	python3 -m http.server 8471 --bind 127.0.0.1 --directory target/site
+site-check: site-build build
+	python3 site/check.py

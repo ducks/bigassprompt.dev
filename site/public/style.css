@@ -1,0 +1,121 @@
+@font-face{font-family:Plex;src:url(fonts/Regular.ttf);font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/Bold.ttf);font-weight:700;font-display:swap}
+:root {
+  color-scheme: light;
+  --paper:#fff6e6;
+  --ink:#100f0e;
+  --line:var(--ink);
+  --panel:var(--paper);
+  --orange:#ff5700;
+  --unit:min(1vw,16.5px);
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme]) {color-scheme:dark;--paper:#121110;--ink:#fff3db;--line:#bdb4a4;--panel:#211f1c}
+}
+:root[data-theme=dark] {color-scheme:dark;--paper:#121110;--ink:#fff3db;--line:#bdb4a4;--panel:#211f1c}
+* {box-sizing:border-box}
+body {
+  margin:auto;
+  max-width:1650px;
+  padding:0 calc(2.15 * var(--unit));
+  color:var(--ink);
+  background:var(--paper);
+  font:clamp(16px,1.32vw,22px)/1.45 Plex,monospace;
+}
+a,button,summary {color:inherit;font-weight:bold;text-underline-offset:.26em;cursor:pointer}
+button {background:none;font:inherit;font-weight:bold;border:0;padding:0;min-height:44px;min-width:44px}
+:focus-visible {outline:3px dashed currentColor;outline-offset:3px}
+.skip {position:absolute;top:-6em;z-index:1;background:var(--paper);padding:1em}
+.skip:focus {top:0}
+header,nav,.brand,.actions,footer {display:flex;align-items:center;gap:calc(3 * var(--unit))}
+header {border-bottom:3px solid var(--line);min-height:clamp(64px,4.95vw,82px);font-size:clamp(16px,1.4vw,23px)}
+.brand {gap:.45em;margin-right:auto}
+.brand svg {height:clamp(36px,3.6vw,59px)}
+nav a,.actions a {display:flex;align-items:center;min-height:44px;gap:.45em}
+nav a {text-decoration:none}
+nav a:hover,button:hover,summary:hover {text-decoration:underline}
+#theme svg {display:block;margin:auto;width:clamp(28px,2.5vw,40px)}
+#sun,:root[data-theme=dark] #moon {display:none}
+:root[data-theme=dark] #sun {display:block}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme]) #sun {display:block}
+  :root:not([data-theme]) #moon {display:none}
+}
+.hero {display:grid;grid-template-columns:46% 54%;align-items:center;border-bottom:3px solid var(--line);padding:calc(.8 * var(--unit)) 0}
+.hero>div,.guide>div,.demo>div {min-width:0}
+h1,.tag,h2,p,figure,pre {margin:0}
+h1 {
+  font:900 calc(8.30 * var(--unit))/.94 Rotundo,"Arial Black","DejaVu Sans",sans-serif;
+  letter-spacing:-.035em;
+  white-space:nowrap;
+}
+h1 span {display:inline-block;background:var(--orange);color:transparent;width:.28em;height:.28em;margin-left:.035em;vertical-align:baseline;line-height:0;overflow:hidden}
+.tag,.guide h2 {font:900 calc(2.77 * var(--unit))/1.1 Cartridge,"Arial Black","DejaVu Sans",sans-serif;letter-spacing:-.027em}
+.tag {margin:.65em 0 .45em;font-size:calc((2.21 + .69 * var(--Cartridge,0)) * var(--unit))}
+.intro,.actions {font-size:clamp(16px,1.45vw,24px);line-height:1.32}
+.actions {margin-top:1.1em}
+.actions a:first-child {background:var(--orange);color:#100f0e;text-decoration:none;padding:.62em 1em;font-size:1.12em}
+.actions a:first-child:hover {text-decoration:underline}
+.actions a:first-child:focus-visible {outline-color:var(--ink)}
+figure {position:relative;height:calc(43.8 * var(--unit))}
+figure img {position:absolute;width:89%;height:auto;top:50%;transform:translateY(-50%);left:0}
+figcaption {position:absolute;right:0;top:24%;height:53%;display:flex;align-items:center;flex-direction:column;gap:.42em;font-weight:bold;font-size:calc(1.47 * var(--unit));line-height:1.1}
+figcaption i {position:relative;flex:1;width:2px;background:currentColor}
+figcaption i::before,figcaption i::after {content:"";position:absolute;left:50%;transform:translateX(-50%)}
+figcaption i::before {width:2.5em;border-top:2px solid}
+figcaption i::after {border:.27em solid transparent;border-bottom:.64em solid;top:-.27em}
+figcaption i:last-child {transform:rotate(180deg)}
+#example {padding-top:.6em}
+.demo,.guide {display:grid;grid-template-columns:1fr 1fr}
+.demo {border:2px solid var(--line);background:var(--panel);margin-bottom:1.25em}
+.demo>div {padding:.5em 1.25em 1em}
+.terminal {background:#090908;color:#fff3db;border-left:2px solid var(--line)}
+.terminal h2,strong {color:var(--orange)}
+h2 {font-size:1.12em;overflow-wrap:anywhere}
+pre,code {font:inherit}
+pre {overflow:auto;line-height:1.25;margin:.6em 0;clear:both}
+.demo pre {font-size:.94em;line-height:1.1;margin-bottom:0}
+.terminal pre {line-height:1.4;white-space:pre-wrap}
+.copy {float:right;margin-top:-2.4em;font-size:.82em;text-decoration:underline}
+details {margin:1em 0}
+summary {line-height:2.4}
+details pre,.guide pre {padding:1em;background:var(--panel);border:1px solid var(--line);font-size:.9em}
+.guide,footer {border-top:2px solid var(--line);padding:1.6em 0}
+.guide {grid-template-columns:32% 68%}
+.guide p {margin-bottom:.8em;overflow-wrap:anywhere}
+.guide pre {margin-bottom:1.4em}
+.guide .copy {margin-top:-.6em}
+footer {justify-content:space-between;font-size:.85em;flex-wrap:wrap}
+#feedback:not(:empty) {position:fixed;bottom:1em;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:.8em;max-width:90%;width:max-content}
+.error {padding-top:10vw}
+.error p {margin:2em 0}
+@media(max-width:960px) {
+  body {--unit:2.04vw;padding:0 4vw}
+  header,nav {gap:2vw}
+  .hero,.demo,.guide {grid-template-columns:100%}
+  .hero {padding:7vw 0 3vw;gap:5vw}
+  figure img {left:-2%}
+  .intro,.actions {font-size:clamp(15px,3.15vw,24px)}
+  .actions {gap:4vw;font-size:clamp(13px,3.35vw,22px)}
+  .guide {gap:1em}
+  .terminal {border:0;border-top:2px solid var(--line)}
+  .demo>div {padding:1em}
+  #example>h2 {font-size:clamp(14px,3vw,20px)}
+  .guide h2 {font-size:clamp(26px,6vw,42px)}
+  #example>.copy,details .copy {float:none;margin:0}
+  .demo .copy {margin-top:-2.8em}
+  .demo pre {font-size:clamp(13px,3.45vw,20px)}
+  .tag {margin-top:.8em}
+}
+@media(max-width:670px) {
+  header {flex-wrap:wrap;padding-top:6px;row-gap:0}
+  nav {order:3;width:100%;justify-content:space-between;font-size:clamp(13px,3.5vw,18px)}
+  .brand svg {height:31px}
+  .actions a:first-child {padding:.6em .7em}
+  .hero {gap:8vw}
+  .demo h2 {font-size:1em}
+}
+@media(forced-colors:active) {
+  h1 span,figcaption i {background:CanvasText;forced-color-adjust:none}
+  button,.actions a {border:1px solid}
+}

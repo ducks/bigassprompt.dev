@@ -1,0 +1,42 @@
+name: Publish landing page
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml', 'Makefile']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare optional licensed web fonts
+        env:
+          ROTUNDO: ${{ secrets.BAP_ROTUNDO }}
+          CARTRIDGE: ${{ secrets.BAP_CARTRIDGE }}
+        run: |
+          mkdir -p site/local
+          if [[ -n "$ROTUNDO" ]]; then
+            printf '%s' "$ROTUNDO" | base64 -d > site/local/Rotundo-Fat.woff2
+          fi
+          if [[ -n "$CARTRIDGE" ]]; then
+            printf '%s' "$CARTRIDGE" | base64 -d > site/local/Cartridge-Black.woff2
+          fi
+      - run: make setup site-check
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: target/site
+      - uses: actions/deploy-pages@v4
+        id: deploy
